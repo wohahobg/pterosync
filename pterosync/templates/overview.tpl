@@ -13,6 +13,13 @@
     {if $serverData['status'] == ''}
         <div id="server-installed">
             <p class="margin-top-bottom">
+                {if $allowPanelPasswordChange}
+                    <button type="button" class="btn btn-primary" style="margin-right: 8px;"
+                            data-toggle="modal" data-target="#changePanelPassword">
+                        <i class="fas fa-key"></i>
+                        {$LANG.CHANGE_PANEL_PASSWORD}
+                    </button>
+                {/if}
                 <a href="{$serviceUrl}" target="_blank" class="btn btn-default">{$LANG.GOTO_PANEL}</a>
             </p>
             <div class="row mt-2 justify-content-center" id="game-server-status">
@@ -119,6 +126,77 @@
                 </div>
             </div>
 
+            {if $allowPanelPasswordChange}
+                <div class="modal fade" id="changePanelPassword" tabindex="-1" role="dialog"
+                     aria-labelledby="changePanelPasswordLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <form method="post" action="{$changePanelPasswordUrl}" id="changePanelPasswordForm"
+                                  autocomplete="off">
+                                <input type="hidden" name="token" value="{$token}">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="changePanelPasswordLabel">
+                                        {$LANG.CHANGE_PANEL_PASSWORD}
+                                    </h4>
+                                </div>
+                                <div class="modal-body text-left">
+                                    <div class="alert alert-info" role="alert">
+                                        {$LANG.PANEL_PASSWORD_INFORMATION}
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label for="panelUsername" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_USERNAME}
+                                        </label>
+                                        <input type="text" class="form-control copy-text"
+                                               data-id="panelUsername"
+                                               data-new-text="{$LANG.PANEL_PASSWORD_COPIED}"
+                                               data-clipboard-text="{$panelUsername|escape:'html'}"
+                                               id="panelUsername"
+                                               value="{$panelUsername|escape:'html'}" readonly>
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label for="panelEmail" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_EMAIL}
+                                        </label>
+                                        <input type="text" class="form-control copy-text"
+                                               data-id="panelEmail"
+                                               data-new-text="{$LANG.PANEL_PASSWORD_COPIED}"
+                                               data-clipboard-text="{$panelEmail|escape:'html'}"
+                                               id="panelEmail"
+                                               value="{$panelEmail|escape:'html'}" readonly>
+                                    </div>
+                                    <div class="alert alert-success panel-password-success" style="display: none;"></div>
+                                    <div class="alert alert-danger panel-password-error" style="display: none;"></div>
+                                    <div class="form-group mt-2">
+                                        <label for="panel_password" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_NEW}
+                                        </label>
+                                        <input type="password" class="form-control" name="panel_password"
+                                               id="panel_password" minlength="8" autocomplete="new-password"
+                                               required>
+                                    </div>
+                                    <div class="form-group mt-2">
+                                        <label for="panel_password_confirm" class="form-label">
+                                            {$LANG.PANEL_PASSWORD_CONFIRM}
+                                        </label>
+                                        <input type="password" class="form-control" name="panel_password_confirm"
+                                               id="panel_password_confirm" minlength="8"
+                                               autocomplete="new-password" required>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                                        {$LANG.close}
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" id="changePanelPasswordButton">
+                                        <i class="fas fa-key"></i> {$LANG.PANEL_PASSWORD_SAVE}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {/if}
         </div>
     {/if}
 
